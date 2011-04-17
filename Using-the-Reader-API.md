@@ -58,9 +58,11 @@ To find out if a node has an attribute or not, use `doc.has_attributes?`. You ca
 
 Validation.
 
-To check if the XML document confirms to valid schema definition, call the schema_validate method on the reader object and pass it the location of the schema file. It returns 0 if the document validates and -1 in case of an error. Note that this function should be called just after you instantiate a Reader object. Trying to validate an XML document after you have started reading( called read on the document object ) is an error.
+To check if the XML document confirms to valid schema definition, call the `schema_validate` method on the reader object and pass it the location of the schema file. It returns 0 if the document validates and -1 in case of an error. Note that this function should be called just after you instantiate a `Reader` object. Trying to validate an XML document after you have started reading( called read on the document object ) is an error.
 
+```ruby
 doc.schema_validate("schema.xsd")
+```
 
 There are a few more API calls which you can refer here [1]
 
