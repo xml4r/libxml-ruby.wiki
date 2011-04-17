@@ -45,7 +45,7 @@ While the cursor is at one of the nodes, you can query it for:
     * Namespace declarations are also considered node, in line with the DOM API. You can use `doc.namespace_declaration?` to find if the attribute node is a namespace declaration or not.
     * Given the prefix( see 2 ) you can find out the associated namespace with `doc.lookup_namespace("prefix")`; use `nil` if you want the default namespace.
 4. Value : `doc.value`, will return the text value of the node if present else `nil`. Alternatively, you can also check if the node has a text value or not by `doc.has_value?`
-5. Empty : `doc.empty_element?`, will tell you if the node is empty or not. Empty elements are those that are closed in their start tag itself. So,
+5. Empty : `doc.empty_element?`, will tell you if the node is empty or not. Empty elements are those that are closed in their start tag itself.
 6. Depth : `doc.depth`, will return the depth of the node in the tree from the base element
 
 Reading attributes.
