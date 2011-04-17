@@ -50,10 +50,12 @@ While the cursor is at one of the nodes, you can query it for:
 
 Reading attributes.
 
-To find out if a node has an attribute or not, use doc.has_attributes?. You can find the attribute count of the node with doc.attribute_count. Even though attributes are also nodes, doc.read does not move the cursor to an attribute node.
-Attributes can be accessed in a hash like manner with the [] method. [] can be called with the attribute's name or index( the first attribute is indexed 0).
-With the doc.move_to_next_attribute you can move the cursor to the next attribute. It returns 1 if the cursor moved to the next attribute and 0 if there is no attribute to move to. While the cursor is at an attribute node you can query it like any other node( for name, value, node type, depth ) as described above. You must remember to move back to the element node by doc.move_to_element. Alternatively, you can call the move_to_attribute function on the cursor with a node's name as the argument to move to an attribute node. I prefer the array notation.
-read_attribute_value is a related method whose use I have not understood fully. Refer the document if you will.
+To find out if a node has an attribute or not, use `doc.has_attributes?`. You can find the attribute count of the node with `doc.attribute_count`. Even though attributes are also nodes, `doc.read` does not move the cursor to an attribute node.
+
+* Attributes can be accessed in a hash like manner with the `[]` method. `[]` can be called with the attribute's name or index( the first attribute is indexed 0).
+* With the `doc.move_to_next_attribute` you can move the cursor to the next attribute. It returns 1 if the cursor moved to the next attribute and 0 if there is no attribute to move to. While the cursor is at an attribute node you can query it like any other node( for name, value, node type, depth ) as described above. You must remember to move back to the element node by `doc.move_to_element`. Alternatively, you can call the `move_to_attribute` function on the cursor with a node's name as the argument to move to an attribute node. I prefer the array notation.
+* `read_attribute_value` is a related method whose use I have not understood fully. Refer the document if you will.
+
 Validation.
 
 To check if the XML document confirms to valid schema definition, call the schema_validate method on the reader object and pass it the location of the schema file. It returns 0 if the document validates and -1 in case of an error. Note that this function should be called just after you instantiate a Reader object. Trying to validate an XML document after you have started reading( called read on the document object ) is an error.
