@@ -19,7 +19,7 @@ Getting Information from the current node.
 
 While the cursor is at one of the nodes, you can query it for:
 
-1. Node Type: doc.node_type, will return the type of the node from the following,
+1. Node Type: `doc.node_type`, will return the type of the node from the following,
     * Start of an element : 1
     * Attributes : 2
     * Text : 3
@@ -37,16 +37,16 @@ While the cursor is at one of the nodes, you can query it for:
     * End of an element : 15
     * End entity : 16
     * XML Declaration : 17
-<br/>See [3] for a description of all the node types. Constants are defined for the node types under the XML::Reader[1] class.
-2. Name : doc.name, will return the qualified name of the node( prefix + local name )
-    * Local Name : doc.local_name, will return the local name of the node( name, without the associated prefix )
-    * Prefix : doc.prefix, will return the namespace prefix associated with the node
-3. Namespace : doc.namespace_uri, will return the URI of the node's namespace.
-    * Namespace declarations are also considered node, in line with the DOM API. You can use doc.namespace_declaration? to find if the attribute node is a namespace declaration or not.
-    * Given the prefix( see 2 ) you can find out the associated namespace with doc.lookup_namespace("prefix"); use nil if you want the default namespace.
-4. Value : doc.value, will return the text value of the node if present else nil. Alternatively, you can also check if the node has a text value or not by doc.has_value?
-5. Empty : doc.empty_element?, will tell you if the node is empty or not. Empty elements are those that are closed in their start tag itself. So,
-6. Depth : doc.depth, will return the depth of the node in the tree from the base element
+<br/>See [3] for a description of all the node types. Constants are defined for the node types under the `XML::Reader`[1] class.
+2. Name : `doc.name`, will return the qualified name of the node( prefix + local name )
+    * Local Name : `doc.local_name`, will return the local name of the node( name, without the associated prefix )
+    * Prefix : `doc.prefix`, will return the namespace prefix associated with the node
+3. Namespace : `doc.namespace_uri`, will return the URI of the node's namespace.
+    * Namespace declarations are also considered node, in line with the DOM API. You can use `doc.namespace_declaration?` to find if the attribute node is a namespace declaration or not.
+    * Given the prefix( see 2 ) you can find out the associated namespace with `doc.lookup_namespace("prefix")`; use `nil` if you want the default namespace.
+4. Value : `doc.value`, will return the text value of the node if present else `nil`. Alternatively, you can also check if the node has a text value or not by `doc.has_value?`
+5. Empty : `doc.empty_element?`, will tell you if the node is empty or not. Empty elements are those that are closed in their start tag itself. So,
+6. Depth : `doc.depth`, will return the depth of the node in the tree from the base element
 
 Reading attributes.
 
