@@ -1,4 +1,4 @@
-**Note: This was written a year back.**
+**Note: This was written a year back, and needs to be checked against git head.**
 
 This post describes the [Reader API][1] of ruby-libxml.
 
