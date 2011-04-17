@@ -1,3 +1,5 @@
+**Note: This was written a year back, and needs to be checked against git head.**
+
 Creating an XML document with Ruby libxml binding is very intuitive. API docs are good. Documentation for the XML::Document class is a good point to start. 
 
 Consider the code below as a "Hello World" example. The code in in itself is self explanatory.
