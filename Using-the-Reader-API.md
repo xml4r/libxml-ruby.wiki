@@ -2,6 +2,7 @@
 
 This post describes the [Reader API][1] of ruby-libxml.
 
+##Introduction
 Several techniques exist to parse XML documents. You can read up on them on [this](http://en.wikipedia.org/wiki/XML#Programming_interfaces) Wikipedia article. Reader provides a [StAX](http://en.wikipedia.org/wiki/StAX) API for parsing XML documents.
 
 The Reader API provides a "cursor" that moves forward through the XML document node by node and you process the data in a node while the cursor is at it. This paradigm is also called "pull parsing". You can initialize an XML document from a file, string, uri or an io object and then call `XML::Reader#read` to move through the document. The read method returns `false` when there is no more node to read. Optionally you can provide a hash while initializing the document to control how parsing is done. Typically, you would do something like this:
@@ -15,7 +16,7 @@ Possible parsing options are constants of the class [`XML::Parser::Options`][2].
 
 After a document is parsed you should free the resources by calling `doc.close`.
 
-Getting Information from the current node.
+## Getting Information from the current node.
 
 While the cursor is at one of the nodes, you can query it for:
 
@@ -48,7 +49,7 @@ While the cursor is at one of the nodes, you can query it for:
 5. Empty : `doc.empty_element?`, will tell you if the node is empty or not. Empty elements are those that are closed in their start tag itself.
 6. Depth : `doc.depth`, will return the depth of the node in the tree from the base element
 
-Reading attributes.
+### Reading attributes.
 
 To find out if a node has an attribute or not, use `doc.has_attributes?`. You can find the attribute count of the node with `doc.attribute_count`. Even though attributes are also nodes, `doc.read` does not move the cursor to an attribute node.
 
@@ -56,7 +57,7 @@ To find out if a node has an attribute or not, use `doc.has_attributes?`. You ca
 * With the `doc.move_to_next_attribute` you can move the cursor to the next attribute. It returns 1 if the cursor moved to the next attribute and 0 if there is no attribute to move to. While the cursor is at an attribute node you can query it like any other node( for name, value, node type, depth ) as described above. You must remember to move back to the element node by `doc.move_to_element`. Alternatively, you can call the `move_to_attribute` function on the cursor with a node's name as the argument to move to an attribute node. I prefer the array notation.
 * `read_attribute_value` is a related method whose use I have not understood fully. Refer the document if you will.
 
-Validation.
+## Validation.
 
 To check if the XML document confirms to valid schema definition, call the `schema_validate` method on the reader object and pass it the location of the schema file. It returns 0 if the document validates and -1 in case of an error. Note that this function should be called just after you instantiate a `Reader` object. Trying to validate an XML document after you have started reading( called read on the document object ) is an error.
 
@@ -66,6 +67,7 @@ doc.schema_validate("schema.xsd")
 
 There are a few more API calls which you can refer [here][1].
 
+## Code Example
 Below is a "hello world" code example using the Reader API, a sample XML file and the result of parsing it. Since I have described the technicalities above, I am not going to walk you through the code.
 
 ```ruby
