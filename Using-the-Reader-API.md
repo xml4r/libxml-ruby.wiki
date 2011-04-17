@@ -1,4 +1,4 @@
-**Note: This is copy-pasted from my blog post, written a year back.**
+**Note: This was written a year back.**
 
 This post describes the [Reader API][1] of ruby-libxml.
 
