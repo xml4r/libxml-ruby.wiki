@@ -6,8 +6,10 @@ Several techniques exist to parse XML documents. You can read up on them on this
 
 The Reader API provides a "cursor" that moves forward through the XML document node by node and you process the data in a node while the cursor is at it. This paradigm is also called "pull parsing". You can initialize an XML document from a file, string, uri or an io object and then call XML::Reader#read to move through the document. The read method returns false when there is no more node to read. Optionally you can provide a hash while initializing the document to control how parsing is done. Typically, you would do something like this:
 
+```ruby
 doc = XML::Reader.file("trees.xml", :options =>XML::Parser::Options::NOENT)
 process(doc) while doc.read
+```
 
 Possible parsing options are constants of the class XML::Parser::Options[2]. More than one options can be combined using bitwise or ( | ).
 
