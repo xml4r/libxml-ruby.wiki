@@ -1,6 +1,6 @@
 **Note: This is copy-pasted from my blog post, written a year back.**
 
-This post describes the Reader API[1] of ruby-libxml.
+This post describes the [Reader API][1] of ruby-libxml.
 
 Several techniques exist to parse XML documents. You can read up on them on [this](http://en.wikipedia.org/wiki/XML#Programming_interfaces) Wikipedia article. Reader provides a [StAX](http://en.wikipedia.org/wiki/StAX) API for parsing XML documents.
 
@@ -11,7 +11,7 @@ doc = XML::Reader.file("trees.xml", :options =>XML::Parser::Options::NOENT)
 process(doc) while doc.read
 ```
 
-Possible parsing options are constants of the class `XML::Parser::Options`[2]. More than one options can be combined using bitwise or ( | ).
+Possible parsing options are constants of the class [`XML::Parser::Options`][2]. More than one options can be combined using bitwise or ( | ).
 
 After a document is parsed you should free the resources by calling `doc.close`.
 
@@ -37,7 +37,7 @@ While the cursor is at one of the nodes, you can query it for:
     * End of an element : 15
     * End entity : 16
     * XML Declaration : 17
-<br/>See [3] for a description of all the node types. Constants are defined for the node types under the `XML::Reader`[1] class.
+<br/>See [this][3] for a description of all the node types. Constants are defined for the node types under the [`XML::Reader`][1] class.
 2. Name : `doc.name`, will return the qualified name of the node( prefix + local name )
     * Local Name : `doc.local_name`, will return the local name of the node( name, without the associated prefix )
     * Prefix : `doc.prefix`, will return the namespace prefix associated with the node
@@ -64,7 +64,7 @@ To check if the XML document confirms to valid schema definition, call the `sche
 doc.schema_validate("schema.xsd")
 ```
 
-There are a few more API calls which you can refer here [1]
+There are a few more API calls which you can refer [here][1].
 
 Below is a "hello world" code example using the Reader API, a sample XML file and the result of parsing it. Since I have described the technicalities above, I am not going to walk you through the code.
 
@@ -311,10 +311,9 @@ Attribute # 1
 	Value: t5
 ```
 
+`XML::Reader` is primarily a streaming interface, but, it also provides convenient methods to mix the DOM API( `XML::Parser` ). Xpath queries can then be used. Perhaps I will write about it in some future post, after I have tried it out. You can find good info [here][4].
 
-XML::Reader is primarily a streaming interface, but, it also provides convenient methods to mix the DOM API( XML::Parser ). Xpath queries can then be used. Perhaps I will write about it in some future post, after I have tried it out. You can find good info at [3].
-
-[1] XML::Reader API Docs
-[2] XML Parsing options
-[2] Node Types
-[3] Tutorial to LibXML Reader Interface( in C ) 
+[1]: http://libxml.rubyforge.org/rdoc/classes/LibXML/XML/Reader.html "XML::Reader API Docs"
+[2]: http://libxml.rubyforge.org/rdoc/classes/LibXML/XML/Parser/Options.html "XML Parsing options"
+[3]: http://dotgnu.org/pnetlib-doc/System/Xml/XmlNodeType.html "Node Types"
+[4]: http://xmlsoft.org/xmlreader.html "Tutorial to LibXML Reader Interface( in C )"
